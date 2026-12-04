@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: inline-block;
+      width: 130px;
+    }
+    input {
+      padding: 6px;
+      width: 200px;
+    }
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    #hasil {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <div class="form-group">
+    <label for="inputNama">Nama Mahasiswa:</label>
+    <input type="text" id="inputNama" placeholder="Masukkan nama">
+  </div>
+
+  <div class="form-group">
+    <label for="inputNilai">Nilai (0 - 100):</label>
+    <input type="number" id="inputNilai" placeholder="Masukkan nilai">
+  </div>
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    // Function dengan parameter dan return sesuai ketentuan
+    function tentukanStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    function prosesPenilaian() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const nilaiRaw = document.getElementById("inputNilai").value.trim();
+      const elemenHasil = document.getElementById("hasil");
+
+      // Validasi 1: Nama tidak boleh kosong
+      if (nama === "") {
+        elemenHasil.style.color = "red";
+        elemenHasil.textContent = "Pesan: Nama wajib diisi!";
+        return;
+      }
+
+      // Validasi 2: Nilai wajib diisi
+      if (nilaiRaw === "") {
+        elemenHasil.style.color = "red";
+        elemenHasil.textContent = "Pesan: Nilai wajib diisi!";
+        return;
+      }
+
+      const nilai = Number(nilaiRaw);
+
+      // Validasi 3: Rentang nilai 0-100
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        elemenHasil.style.color = "red";
+        elemenHasil.textContent = "Pesan: Nilai harus berada pada rentang 0-100!";
+        return;
+      }
+
+      // Memanggil function dan menampilkan hasil menggunakan textContent
+      const status = tentukanStatus(nilai);
+      elemenHasil.style.color = status === "Lulus" ? "green" : "darkred";
+      elemenHasil.textContent = `${nama} - ${nilai} - ${status}`;
+    }
+
+    // Event listener tombol Proses Nilai
+    document.getElementById("btnProses").addEventListener("click", prosesPenilaian);
+  </script>
+
+</body>
+</html>
